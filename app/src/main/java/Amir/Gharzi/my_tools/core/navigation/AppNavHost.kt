@@ -55,9 +55,18 @@ fun AppNavHost(
         factory = SearchViewModel.Factory(context)
     )
 
+    val startRoute = Routes.buildSectionRoute("general")
+
+    LaunchedEffect(Unit) {
+        DebugLog.i(
+            DebugTags.DBG_12_MAIN_SHELL,
+            "Start destination: $startRoute"
+        )
+    }
+
     NavHost(
         navController = navController,
-        startDestination = Routes.HOME,
+        startDestination = startRoute,
         modifier = modifier,
         enterTransition = {
             fadeIn(animationSpec = tween(250)) + slideInHorizontally(
@@ -84,7 +93,8 @@ fun AppNavHost(
             )
         }
     ) {
-        // ── Home Screen ──
+        // 1.18
+        // ── Legacy Home Screen ── (No longer the start destination as of 1.18)
         composable(Routes.HOME) {
             DebugLog.d(DebugTags.DBG_02_NAV_ROUTE, "Navigated to route: ${Routes.HOME}")
             HomeScreen(
@@ -105,8 +115,12 @@ fun AppNavHost(
                         DebugTags.DBG_09_BOTTOM_TABS,
                         "tab=${section.id}, from=$currentRoute"
                     )
+                    DebugLog.i(
+                        DebugTags.DBG_12_MAIN_SHELL,
+                        "Tab changed: ${section.id}"
+                    )
                     navController.navigate(Routes.buildSectionRoute(section.id)) {
-                        popUpTo(Routes.HOME) { inclusive = false }
+                        popUpTo(Routes.buildSectionRoute("general")) { inclusive = false }
                         launchSingleTop = true
                     }
                 }
@@ -127,18 +141,25 @@ fun AppNavHost(
                 onNavigateToTool = { toolId ->
                     navController.navigate(Routes.buildToolRoute(toolId))
                 },
+                onNavigateToSearch = { navController.navigate(Routes.SEARCH) },
+                onNavigateToSettings = { navController.navigate(Routes.SETTINGS) },
+                onNavigateToAbout = { navController.navigate(Routes.ABOUT) },
+                onNavigateToDemo = { navController.navigate(Routes.DEMO) },
                 onTabClick = { section ->
                     val currentRoute = navController.currentDestination?.route ?: Routes.SECTION
                     DebugLog.d(
                         DebugTags.DBG_09_BOTTOM_TABS,
                         "tab=${section.id}, from=$currentRoute"
                     )
+                    DebugLog.i(
+                        DebugTags.DBG_12_MAIN_SHELL,
+                        "Tab changed: ${section.id}"
+                    )
                     navController.navigate(Routes.buildSectionRoute(section.id)) {
-                        popUpTo(Routes.HOME) { inclusive = false }
+                        popUpTo(Routes.buildSectionRoute("general")) { inclusive = false }
                         launchSingleTop = true
                     }
-                },
-                onBack = { navController.popBackStack() }
+                }
             )
         }
 

@@ -1,4 +1,4 @@
-// 1.7 & 1.16
+// 1.7 & 1.16 & 1.18
 // ═══════════════════════════════════
 // SECTION: Section Tools List Screen
 // ═══════════════════════════════════
@@ -16,24 +16,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import Amir.Gharzi.my_tools.core.tools.ToolRegistry
 import Amir.Gharzi.my_tools.core.tools.ToolSection
-import Amir.Gharzi.my_tools.core.ui.BottomSectionBar
+import Amir.Gharzi.my_tools.core.ui.MainScaffold
 import Amir.Gharzi.my_tools.core.ui.ToolCard
-import Amir.Gharzi.my_tools.core.ui.ToolScaffold
 import Amir.Gharzi.my_tools.ui.theme.getSectionAccentColor
 
 /**
- * Screen displaying the list of tools for a specific section in a 2-column grid.
+ * Screen displaying the list of tools for a specific section in a 2-column grid, wrapped in [MainScaffold].
  */
 @Composable
 fun SectionScreen(
     sectionId: String,
     viewModel: HomeViewModel,
     onNavigateToTool: (String) -> Unit,
-    onTabClick: (ToolSection) -> Unit,
-    onBack: () -> Unit
+    onNavigateToSearch: () -> Unit,
+    onNavigateToSettings: () -> Unit,
+    onNavigateToAbout: () -> Unit,
+    onNavigateToDemo: () -> Unit,
+    onTabClick: (ToolSection) -> Unit
 ) {
     val section = ToolSection.fromId(sectionId)
     val tools = ToolRegistry.getToolsForSection(section)
@@ -41,16 +44,15 @@ fun SectionScreen(
     val isDark = isSystemInDarkTheme()
     val accentColor = getSectionAccentColor(section, isDark)
 
-    ToolScaffold(
-        titleRes = section.titleRes,
+    MainScaffold(
+        title = stringResource(section.titleRes),
         accentColor = accentColor,
-        onBack = onBack,
-        bottomBar = {
-            BottomSectionBar(
-                selected = section,
-                onTabClick = onTabClick
-            )
-        }
+        selectedSection = section,
+        onSearch = onNavigateToSearch,
+        onSettings = onNavigateToSettings,
+        onAbout = onNavigateToAbout,
+        onDemo = onNavigateToDemo,
+        onTabClick = onTabClick
     ) { paddingValues ->
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
