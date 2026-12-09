@@ -29,4 +29,6 @@ object DebugTags {
     const val DBG_13_TAB_SWITCH = "DBG_13_tab_switch"
     // 1.22
     const val DBG_14_FAVORITES_TAB = "DBG_14_favorites_tab"
+    // 1.23
+    const val DBG_15_TOOL_ICONS = "DBG_15_tool_icons"
 }

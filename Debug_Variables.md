@@ -20,3 +20,4 @@
 | ۱.۱۸ | `DBG_12_main_shell` | Info | سبز | `AppNavHost.kt` | مسیر شروع و تغییر تب (نام تب تازه) |
 | ۱.۲۱ | `DBG_13_tab_switch` | Debug | آبی | `MainShell.kt` | نام تب و میلی‌ثانیه از کلیک تا ساخت محتوای تب (ضمناً DBG_09 و DBG_12 از این پس در MainShell.kt ثبت می‌شوند) |
 | ۱.۲۲ | `DBG_14_favorites_tab` | Info | سبز | `FavoritesContent.kt` | وضعیت بارگذاری و تعداد علاقه‌مندی‌ها و اخیراً |
+| ۱.۲۳ | `DBG_15_tool_icons` | Warn | نارنجی | `ToolIcons.kt` | نبودن آیکون برای یک شناسه ابزار (استفاده از آیکون جایگزین) |
