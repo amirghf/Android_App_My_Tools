@@ -18,3 +18,5 @@
 | ۱.۱۵ | `DBG_10_system_bars` | Info | سبز | `MainActivity.kt` | یک بار هنگام شروع: isDark، فاصله بالای نوار وضعیت و فاصله پایین نوار ناوبری (px) |
 | ۱.۱۷ | `DBG_11_locale_info` | Info | سبز | `MainActivity.kt` | زبان فعال و مقدار app_name هنگام شروع |
 | ۱.۱۸ | `DBG_12_main_shell` | Info | سبز | `AppNavHost.kt` | مسیر شروع و تغییر تب (نام تب تازه) |
+| ۱.۲۱ | `DBG_13_tab_switch` | Debug | آبی | `MainShell.kt` | نام تب و میلی‌ثانیه از کلیک تا ساخت محتوای تب (ضمناً DBG_09 و DBG_12 از این پس در MainShell.kt ثبت می‌شوند) |
+| ۱.۲۲ | `DBG_14_favorites_tab` | Info | سبز | `FavoritesContent.kt` | وضعیت بارگذاری و تعداد علاقه‌مندی‌ها و اخیراً |

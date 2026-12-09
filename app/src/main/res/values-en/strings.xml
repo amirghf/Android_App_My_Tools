@@ -79,4 +79,8 @@
     <!-- Computer Tools (2) -->
     <string name="tool_ascii_unicode">ASCII &amp; Unicode Table</string>
     <string name="tool_password_gen">Password Generator</string>
+    <!-- 1.22 Favorites tab -->
+    <string name="tab_favorites">Favorites</string>
+    <string name="favorites_empty">No favorite tools yet</string>
+    <string name="favorites_empty_hint">Tap the star next to a tool to show it here.</string>
 </resources>

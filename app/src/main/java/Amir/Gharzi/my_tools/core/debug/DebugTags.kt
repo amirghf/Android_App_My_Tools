@@ -25,4 +25,8 @@ object DebugTags {
     const val DBG_11_LOCALE_INFO = "DBG_11_locale_info"
     // 1.18
     const val DBG_12_MAIN_SHELL = "DBG_12_main_shell"
+    // 1.21
+    const val DBG_13_TAB_SWITCH = "DBG_13_tab_switch"
+    // 1.22
+    const val DBG_14_FAVORITES_TAB = "DBG_14_favorites_tab"
 }

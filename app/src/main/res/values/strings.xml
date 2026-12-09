@@ -79,4 +79,8 @@
     <!-- Computer Tools (2) -->
     <string name="tool_ascii_unicode">جدول ASCII و Unicode</string>
     <string name="tool_password_gen">تولید رمز عبور</string>
+    <!-- 1.22 Favorites tab -->
+    <string name="tab_favorites">علاقه‌مندی</string>
+    <string name="favorites_empty">هنوز ابزاری به علاقه‌مندی‌ها اضافه نکرده‌اید</string>
+    <string name="favorites_empty_hint">روی ستاره کنار هر ابزار بزنید تا اینجا نمایش داده شود.</string>
 </resources>
