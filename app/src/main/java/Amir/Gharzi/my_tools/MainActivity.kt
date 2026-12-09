@@ -1,9 +1,10 @@
-// 1.2 & 1.4 & 1.5 & 1.13 & 1.15
+// 1.2 & 1.4 & 1.5 & 1.13 & 1.15 & 1.17 & 1.20
 // ═══════════════════════════════════
 // SECTION: Main Activity Entry Point
 // ═══════════════════════════════════
 package Amir.Gharzi.my_tools
 
+import android.content.Context
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.ViewTreeObserver
@@ -24,15 +25,22 @@ import androidx.navigation.compose.rememberNavController
 import Amir.Gharzi.my_tools.core.debug.DebugLog
 import Amir.Gharzi.my_tools.core.debug.DebugTags
 import Amir.Gharzi.my_tools.core.navigation.AppNavHost
+import Amir.Gharzi.my_tools.core.util.LocaleHelper
 import Amir.Gharzi.my_tools.ui.theme.My_ToolsTheme
 
 /**
  * Main Activity of the My_Tools application.
- * Installs splash screen, configures edge-to-edge, layout direction (LTR), and sets up Navigation.
+ * Installs splash screen, forces the app language, configures edge-to-edge and LTR layout.
  */
 class MainActivity : ComponentActivity() {
 
     private var startTimeMs: Long = 0
+
+    // 1.20
+    // ───────── Forced app language ─────────
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         startTimeMs = SystemClock.elapsedRealtime()
