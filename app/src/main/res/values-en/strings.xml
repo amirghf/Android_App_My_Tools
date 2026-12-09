@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- General UI Strings -->
+    <string name="app_name">My_Tools</string>
+    <string name="section_general">General</string>
+    <string name="section_electronics">Electronics</string>
+    <string name="section_mechanics">Mechanics</string>
+    <string name="section_computer">Computer</string>
+    <string name="settings">Settings</string>
+    <string name="about">About Me</string>
+    <string name="search">Search</string>
+    <string name="search_hint">Search tools...</string>
+    <string name="favorites">Favorites</string>
+    <string name="recent">Recently Used</string>
+    <string name="soon">Coming soon</string>
+    <string name="back">Back</string>
+    <string name="help">Help</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied to clipboard</string>
+    <string name="clear">Clear</string>
+    <string name="close">Close</string>
+    <string name="no_results">No tools found</string>
+    <string name="tools_count">%d tools</string>
+    <string name="placeholder_title">Coming Soon</string>
+    <string name="placeholder_msg">This tool will be added soon</string>
+    <string name="demo_title">Component Demo</string>
+
+    <!-- Error Messages -->
+    <string name="error_invalid_number">Invalid number</string>
+    <string name="error_empty_input">Please enter a value</string>
+    <string name="error_divide_by_zero">Division by zero</string>
+    <string name="error_number_too_large">Number is too large</string>
+
+    <!-- General Tools (19) -->
+    <string name="tool_unit_converter">Unit Converter</string>
+    <string name="tool_engineering_calc">Scientific Calculator</string>
+    <string name="tool_geometry">Geometry</string>
+    <string name="tool_percentage">Percentage</string>
+    <string name="tool_number_words">Number to Words</string>
+    <string name="tool_time_calc">Time Calculator</string>
+    <string name="tool_date_interval">Date Interval</string>
+    <string name="tool_age_calc">Age Calculator</string>
+    <string name="tool_countdown_timer">Timer</string>
+    <string name="tool_stopwatch">Stopwatch</string>
+    <string name="tool_counter">Counter</string>
+    <string name="tool_level">Level</string>
+    <string name="tool_compass">Compass</string>
+    <string name="tool_flashlight">Flashlight</string>
+    <string name="tool_magnifier">Magnifier</string>
+    <string name="tool_qr_code">QR Code</string>
+    <string name="tool_color_tool">Colors</string>
+    <string name="tool_music_trim">Audio Trimmer</string>
+    <string name="tool_video_trim">Video Trimmer</string>
+
+    <!-- Electronics Tools (16) -->
+    <string name="tool_resistor_color">Resistor Color Code</string>
+    <string name="tool_inductor_color">Inductor Color Code</string>
+    <string name="tool_smd_resistor">SMD Resistor Code</string>
+    <string name="tool_capacitor_code">Capacitor Code</string>
+    <string name="tool_res_series_parallel">Resistors Series/Parallel</string>
+    <string name="tool_cap_series_parallel">Capacitors Series/Parallel</string>
+    <string name="tool_ind_series_parallel">Inductors Series/Parallel</string>
+    <string name="tool_led_resistor">LED Resistor</string>
+    <string name="tool_ne555">NE555 Timer</string>
+    <string name="tool_adj_regulator">ADJ Regulator</string>
+    <string name="tool_voltage_divider">Voltage Divider</string>
+    <string name="tool_cable_trace">Wire &amp; Trace Width</string>
+    <string name="tool_logic_gates">Logic Gates</string>
+    <string name="tool_schematics">Component Symbols</string>
+    <string name="tool_packages">Component Packages</string>
+    <string name="tool_pinout">Component Pinout</string>
+
+    <!-- Mechanics Tools (4) -->
+    <string name="tool_tap_die">Tap &amp; Die Sizes</string>
+    <string name="tool_gear_pulley">Gear &amp; Pulley Ratio</string>
+    <string name="tool_density_weight">Density &amp; Weight</string>
+    <string name="tool_cutting_speed">Cutting Speed &amp; Drilling</string>
+
+    <!-- Computer Tools (2) -->
+    <string name="tool_ascii_unicode">ASCII &amp; Unicode Table</string>
+    <string name="tool_password_gen">Password Generator</string>
+</resources>

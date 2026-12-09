@@ -41,6 +41,15 @@ class MainActivity : ComponentActivity() {
 
         enableEdgeToEdge()
 
+        // 1.17
+        // ───────── Locale Info Log ─────────
+        val activeLang = resources.configuration.locales[0].language
+        val appName = getString(R.string.app_name)
+        DebugLog.i(
+            DebugTags.DBG_11_LOCALE_INFO,
+            "lang=$activeLang, appName=$appName"
+        )
+
         // Measure time until first frame is rendered
         window.decorView.viewTreeObserver.addOnDrawListener(object : ViewTreeObserver.OnDrawListener {
             private var drawn = false

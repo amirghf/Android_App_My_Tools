@@ -16,3 +16,4 @@
 | ۱.۱۲ | `DBG_08_component_demo` | Debug | آبی | `ComponentsDemoScreen.kt` | رویدادهای لمس، کپی و انتخاب در صفحه دمو |
 | ۱.۱۶ | `DBG_09_bottom_tabs` | Debug | آبی | `AppNavHost.kt` | کلیک روی تب پایین: بخش مقصد و مسیر فعلی |
 | ۱.۱۵ | `DBG_10_system_bars` | Info | سبز | `MainActivity.kt` | یک بار هنگام شروع: isDark، فاصله بالای نوار وضعیت و فاصله پایین نوار ناوبری (px) |
+| ۱.۱۷ | `DBG_11_locale_info` | Info | سبز | `MainActivity.kt` | زبان فعال و مقدار app_name هنگام شروع |

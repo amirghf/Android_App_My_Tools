@@ -21,4 +21,8 @@ object DebugTags {
     const val DBG_09_BOTTOM_TABS = "DBG_09_bottom_tabs"
     // 1.15
     const val DBG_10_SYSTEM_BARS = "DBG_10_system_bars"
+    // 1.17
+    const val DBG_11_LOCALE_INFO = "DBG_11_locale_info"
+    // 1.18
+    const val DBG_12_MAIN_SHELL = "DBG_12_main_shell"
 }
