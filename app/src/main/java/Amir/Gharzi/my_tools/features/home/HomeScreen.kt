@@ -1,4 +1,4 @@
-// 1.6 & 1.9 & 1.15
+// 1.6 & 1.9 & 1.15 & 1.16
 // ═══════════════════════════════════
 // SECTION: Home Screen UI
 // ═══════════════════════════════════
@@ -39,6 +39,7 @@ import Amir.Gharzi.my_tools.BuildConfig
 import Amir.Gharzi.my_tools.R
 import Amir.Gharzi.my_tools.core.tools.ToolItem
 import Amir.Gharzi.my_tools.core.tools.ToolSection
+import Amir.Gharzi.my_tools.core.ui.BottomSectionBar
 import Amir.Gharzi.my_tools.core.ui.SectionCard
 import Amir.Gharzi.my_tools.core.ui.ToolCard
 
@@ -54,13 +55,20 @@ fun HomeScreen(
     onNavigateToSearch: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onNavigateToAbout: () -> Unit,
-    onNavigateToDemo: () -> Unit
+    onNavigateToDemo: () -> Unit,
+    onTabClick: (ToolSection) -> Unit
 ) {
     val favorites by viewModel.favorites.collectAsState()
     val recents by viewModel.recents.collectAsState()
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
+        bottomBar = {
+            BottomSectionBar(
+                selected = null,
+                onTabClick = onTabClick
+            )
+        },
         containerColor = MaterialTheme.colorScheme.background
     ) { paddingValues ->
         Column(

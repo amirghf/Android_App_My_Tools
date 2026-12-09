@@ -1,4 +1,4 @@
-// 1.7
+// 1.7 & 1.16
 // ═══════════════════════════════════
 // SECTION: Section Tools List Screen
 // ═══════════════════════════════════
@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import Amir.Gharzi.my_tools.core.tools.ToolRegistry
 import Amir.Gharzi.my_tools.core.tools.ToolSection
+import Amir.Gharzi.my_tools.core.ui.BottomSectionBar
 import Amir.Gharzi.my_tools.core.ui.ToolCard
 import Amir.Gharzi.my_tools.core.ui.ToolScaffold
 import Amir.Gharzi.my_tools.ui.theme.getSectionAccentColor
@@ -31,6 +32,7 @@ fun SectionScreen(
     sectionId: String,
     viewModel: HomeViewModel,
     onNavigateToTool: (String) -> Unit,
+    onTabClick: (ToolSection) -> Unit,
     onBack: () -> Unit
 ) {
     val section = ToolSection.fromId(sectionId)
@@ -42,7 +44,13 @@ fun SectionScreen(
     ToolScaffold(
         titleRes = section.titleRes,
         accentColor = accentColor,
-        onBack = onBack
+        onBack = onBack,
+        bottomBar = {
+            BottomSectionBar(
+                selected = section,
+                onTabClick = onTabClick
+            )
+        }
     ) { paddingValues ->
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),

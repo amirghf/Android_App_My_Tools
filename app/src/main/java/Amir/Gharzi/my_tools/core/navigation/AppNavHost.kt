@@ -98,7 +98,18 @@ fun AppNavHost(
                 onNavigateToSearch = { navController.navigate(Routes.SEARCH) },
                 onNavigateToSettings = { navController.navigate(Routes.SETTINGS) },
                 onNavigateToAbout = { navController.navigate(Routes.ABOUT) },
-                onNavigateToDemo = { navController.navigate(Routes.DEMO) }
+                onNavigateToDemo = { navController.navigate(Routes.DEMO) },
+                onTabClick = { section ->
+                    val currentRoute = navController.currentDestination?.route ?: Routes.HOME
+                    DebugLog.d(
+                        DebugTags.DBG_09_BOTTOM_TABS,
+                        "tab=${section.id}, from=$currentRoute"
+                    )
+                    navController.navigate(Routes.buildSectionRoute(section.id)) {
+                        popUpTo(Routes.HOME) { inclusive = false }
+                        launchSingleTop = true
+                    }
+                }
             )
         }
 
@@ -115,6 +126,17 @@ fun AppNavHost(
                 viewModel = homeViewModel,
                 onNavigateToTool = { toolId ->
                     navController.navigate(Routes.buildToolRoute(toolId))
+                },
+                onTabClick = { section ->
+                    val currentRoute = navController.currentDestination?.route ?: Routes.SECTION
+                    DebugLog.d(
+                        DebugTags.DBG_09_BOTTOM_TABS,
+                        "tab=${section.id}, from=$currentRoute"
+                    )
+                    navController.navigate(Routes.buildSectionRoute(section.id)) {
+                        popUpTo(Routes.HOME) { inclusive = false }
+                        launchSingleTop = true
+                    }
                 },
                 onBack = { navController.popBackStack() }
             )

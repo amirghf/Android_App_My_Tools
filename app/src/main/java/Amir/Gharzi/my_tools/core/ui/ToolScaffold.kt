@@ -1,4 +1,4 @@
-// 1.11 & 1.15
+// 1.11 & 1.15 & 1.16
 // ═══════════════════════════════════
 // SECTION: Tool Scaffold Component
 // ═══════════════════════════════════
@@ -55,6 +55,7 @@ fun ToolScaffold(
     @StringRes helpTitleRes: Int? = null,
     @StringRes helpTextRes: Int? = null,
     actions: (@Composable RowScope.() -> Unit)? = null,
+    bottomBar: (@Composable () -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit
 ) {
     var showHelpSheet by remember { mutableStateOf(false) }
@@ -99,6 +100,9 @@ fun ToolScaffold(
                     containerColor = MaterialTheme.colorScheme.background
                 )
             )
+        },
+        bottomBar = {
+            bottomBar?.invoke()
         },
         containerColor = MaterialTheme.colorScheme.background,
         content = { paddingValues ->
