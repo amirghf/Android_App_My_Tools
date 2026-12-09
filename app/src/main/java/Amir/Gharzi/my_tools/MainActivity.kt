@@ -1,4 +1,4 @@
-// 1.2 & 1.4 & 1.5 & 1.13
+// 1.2 & 1.4 & 1.5 & 1.13 & 1.15
 // ═══════════════════════════════════
 // SECTION: Main Activity Entry Point
 // ═══════════════════════════════════
@@ -10,7 +10,13 @@ import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -53,6 +59,20 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             My_ToolsTheme {
+                // 1.15
+                // ───────── System Bars Log ─────────
+                val isDark = isSystemInDarkTheme()
+                val density = LocalDensity.current
+                val statusBarTopPx = WindowInsets.statusBars.getTop(density)
+                val navBarBottomPx = WindowInsets.navigationBars.getBottom(density)
+
+                LaunchedEffect(Unit) {
+                    DebugLog.i(
+                        DebugTags.DBG_10_SYSTEM_BARS,
+                        "isDark=$isDark, statusBarTop=${statusBarTopPx}px, navBarBottom=${navBarBottomPx}px"
+                    )
+                }
+
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     val navController = rememberNavController()
                     AppNavHost(navController = navController)

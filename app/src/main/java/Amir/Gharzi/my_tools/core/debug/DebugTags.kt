@@ -17,4 +17,8 @@ object DebugTags {
     const val DBG_06_INPUT_ERROR = "DBG_06_input_error"
     const val DBG_07_EXCEPTION = "DBG_07_exception"
     const val DBG_08_COMPONENT_DEMO = "DBG_08_component_demo"
+    // 1.16
+    const val DBG_09_BOTTOM_TABS = "DBG_09_bottom_tabs"
+    // 1.15
+    const val DBG_10_SYSTEM_BARS = "DBG_10_system_bars"
 }

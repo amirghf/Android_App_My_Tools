@@ -286,6 +286,7 @@
 | ۱.۱۴ | `DBG_06_input_error` | Warn | نارنجی | `NumberParser.kt` | ورودی عددی نامعتبر یا خالی گرفته‌شده در ابزارها |
 | ۱.۱۴ | `DBG_07_exception` | Error | قرمز | `ToolResult.kt` | استثنای غیرمنتظره و خطای محاسباتی گرفته‌شده |
 | ۱.۱۲ | `DBG_08_component_demo` | Debug | آبی | `ComponentsDemoScreen.kt` | رویدادهای لمس، کپی و انتخاب در صفحه دمو |
+| ۱.۱۵ | `DBG_10_system_bars` | Info | سبز | `MainActivity.kt` | یک بار هنگام شروع: isDark، فاصله بالای نوار وضعیت و فاصله پایین نوار ناوبری (px) |
 
 | `mc_dbg_363_touch_state` | `uint32_t` | خواندنی | وضعیت کالیبراسیون (0 بیکار، 1 تا 3 انتظار برای نقطه‌ها، 4 محاسبه ضرایب، 5 صفحه آزمون، 6 ذخیره در EEPROM، 7 پایان). |
 | `mc_dbg_364_touch_pressed` | `uint32_t` | خواندنی | 1 = الان صفحه لمس شده است (بعد از ضدلرزش/debounce). |
