@@ -1,0 +1,20 @@
+// 1.13
+// ═══════════════════════════════════
+// SECTION: Debug Tags Definition
+// ═══════════════════════════════════
+package Amir.Gharzi.my_tools.core.debug
+
+/**
+ * Constants for debug logcat tags used across the application.
+ * Note: Android logcat tags must be <= 23 characters in length.
+ */
+object DebugTags {
+    const val DBG_01_APP_START = "DBG_01_app_start"
+    const val DBG_02_NAV_ROUTE = "DBG_02_nav_route"
+    const val DBG_03_DATASTORE_IO = "DBG_03_datastore_io"
+    const val DBG_04_REGISTRY_INFO = "DBG_04_registry_info"
+    const val DBG_05_SEARCH_QUERY = "DBG_05_search_query"
+    const val DBG_06_INPUT_ERROR = "DBG_06_input_error"
+    const val DBG_07_EXCEPTION = "DBG_07_exception"
+    const val DBG_08_COMPONENT_DEMO = "DBG_08_component_demo"
+}
