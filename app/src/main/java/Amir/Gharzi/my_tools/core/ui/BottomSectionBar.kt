@@ -1,4 +1,4 @@
-// 1.16
+// 1.16 & 1.19
 // ═══════════════════════════════════
 // SECTION: Bottom Section Bar Component
 // ═══════════════════════════════════
@@ -24,7 +24,19 @@ import Amir.Gharzi.my_tools.ui.theme.My_ToolsTheme
 import Amir.Gharzi.my_tools.ui.theme.getSectionAccentColor
 
 /**
- * Bottom navigation bar for section switching (General, Electronics, Mechanics, Computer).
+ * Display order for bottom section tabs (LTR: Computer, Mechanics, Electronics, General).
+ * In LTR layout, General appears on the far right.
+ */
+// 1.19
+private val SECTION_TAB_ORDER = listOf(
+    ToolSection.COMPUTER,
+    ToolSection.MECHANICS,
+    ToolSection.ELECTRONICS,
+    ToolSection.GENERAL
+)
+
+/**
+ * Bottom navigation bar for section switching.
  */
 @Composable
 fun BottomSectionBar(
@@ -33,18 +45,12 @@ fun BottomSectionBar(
     modifier: Modifier = Modifier
 ) {
     val isDark = isSystemInDarkTheme()
-    val sections = listOf(
-        ToolSection.GENERAL,
-        ToolSection.ELECTRONICS,
-        ToolSection.MECHANICS,
-        ToolSection.COMPUTER
-    )
 
     NavigationBar(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.surface
     ) {
-        sections.forEach { section ->
+        SECTION_TAB_ORDER.forEach { section ->
             val isSelected = (selected == section)
             val accentColor = getSectionAccentColor(section, isDark)
 
