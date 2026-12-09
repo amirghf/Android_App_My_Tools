@@ -38,3 +38,7 @@ val MechanicsEnd = Color(0xFFF59E0B)
 
 val ComputerStart = Color(0xFF8B5CF6)
 val ComputerEnd = Color(0xFFEC4899)
+
+// Favorites Tab Colors (1.22)
+val FavoriteAccent = Color(0xFFF59E0B)
+val FavoriteStar = Color(0xFFFFB800)

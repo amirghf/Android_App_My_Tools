@@ -1,4 +1,4 @@
-// 1.18
+// 1.18 & 1.21
 // ═══════════════════════════════════
 // SECTION: Main Scaffold Component
 // ═══════════════════════════════════
@@ -11,22 +11,22 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import Amir.Gharzi.my_tools.core.tools.ToolSection
+import Amir.Gharzi.my_tools.core.tools.MainTab
 
 /**
- * Main scaffold wrapper for top-level section screens.
+ * Main scaffold wrapper for the tab shell.
  * Integrates [MainTopBar] and [BottomSectionBar].
  */
 @Composable
 fun MainScaffold(
     title: String,
     accentColor: Color,
-    selectedSection: ToolSection,
+    selectedTab: MainTab,
     onSearch: () -> Unit,
     onSettings: () -> Unit,
     onAbout: () -> Unit,
     onDemo: () -> Unit,
-    onTabClick: (ToolSection) -> Unit,
+    onTabClick: (MainTab) -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable (PaddingValues) -> Unit
 ) {
@@ -44,7 +44,7 @@ fun MainScaffold(
         },
         bottomBar = {
             BottomSectionBar(
-                selected = selectedSection,
+                selected = selectedTab,
                 onTabClick = onTabClick
             )
         },

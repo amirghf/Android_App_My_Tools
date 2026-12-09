@@ -96,7 +96,7 @@ fun MainTopBar(
 private fun MainTopBarLightPreview() {
     My_ToolsTheme(darkTheme = false) {
         MainTopBar(
-            title = "عمومی",
+            title = stringResource(R.string.section_general),
             accentColor = MaterialTheme.colorScheme.primary,
             onSearch = {},
             onSettings = {},
@@ -111,7 +111,7 @@ private fun MainTopBarLightPreview() {
 private fun MainTopBarDarkPreview() {
     My_ToolsTheme(darkTheme = true) {
         MainTopBar(
-            title = "عمومی",
+            title = stringResource(R.string.section_general),
             accentColor = MaterialTheme.colorScheme.primary,
             onSearch = {},
             onSettings = {},

@@ -1,4 +1,4 @@
-// 1.16 & 1.19
+// 1.16 & 1.19 & 1.21 & 1.22
 // ═══════════════════════════════════
 // SECTION: Bottom Section Bar Component
 // ═══════════════════════════════════
@@ -19,29 +19,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import Amir.Gharzi.my_tools.core.tools.ToolSection
+import Amir.Gharzi.my_tools.core.tools.MainTab
 import Amir.Gharzi.my_tools.ui.theme.My_ToolsTheme
-import Amir.Gharzi.my_tools.ui.theme.getSectionAccentColor
+import Amir.Gharzi.my_tools.ui.theme.getTabAccentColor
 
 /**
- * Display order for bottom section tabs (LTR: Computer, Mechanics, Electronics, General).
- * In LTR layout, General appears on the far right.
- */
-// 1.19
-private val SECTION_TAB_ORDER = listOf(
-    ToolSection.COMPUTER,
-    ToolSection.MECHANICS,
-    ToolSection.ELECTRONICS,
-    ToolSection.GENERAL
-)
-
-/**
- * Bottom navigation bar for section switching.
+ * Bottom navigation bar with five tabs. Order comes from [MainTab.displayOrder]
+ * (Favorites on the far right, then General, Electronics, Mechanics, Computer).
  */
 @Composable
 fun BottomSectionBar(
-    selected: ToolSection?,
-    onTabClick: (ToolSection) -> Unit,
+    selected: MainTab,
+    onTabClick: (MainTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val isDark = isSystemInDarkTheme()
@@ -50,23 +39,22 @@ fun BottomSectionBar(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.surface
     ) {
-        SECTION_TAB_ORDER.forEach { section ->
-            val isSelected = (selected == section)
-            val accentColor = getSectionAccentColor(section, isDark)
+        MainTab.displayOrder.forEach { tab ->
+            val accentColor = getTabAccentColor(tab, isDark)
 
             NavigationBarItem(
-                selected = isSelected,
-                onClick = { onTabClick(section) },
+                selected = (tab == selected),
+                onClick = { onTabClick(tab) },
                 icon = {
                     Icon(
-                        painter = painterResource(section.iconRes),
-                        contentDescription = stringResource(section.titleRes),
+                        painter = painterResource(tab.iconRes),
+                        contentDescription = stringResource(tab.titleRes),
                         modifier = Modifier.size(24.dp)
                     )
                 },
                 label = {
                     Text(
-                        text = stringResource(section.titleRes),
+                        text = stringResource(tab.tabLabelRes),
                         style = MaterialTheme.typography.labelSmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -90,10 +78,7 @@ fun BottomSectionBar(
 @Composable
 private fun BottomSectionBarLightPreview() {
     My_ToolsTheme(darkTheme = false) {
-        BottomSectionBar(
-            selected = ToolSection.ELECTRONICS,
-            onTabClick = {}
-        )
+        BottomSectionBar(selected = MainTab.ELECTRONICS, onTabClick = {})
     }
 }
 
@@ -101,9 +86,6 @@ private fun BottomSectionBarLightPreview() {
 @Composable
 private fun BottomSectionBarDarkPreview() {
     My_ToolsTheme(darkTheme = true) {
-        BottomSectionBar(
-            selected = ToolSection.ELECTRONICS,
-            onTabClick = {}
-        )
+        BottomSectionBar(selected = MainTab.FAVORITES, onTabClick = {})
     }
 }

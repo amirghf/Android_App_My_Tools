@@ -1,4 +1,4 @@
-// 1.5 & 1.7 & 1.10
+// 1.5 & 1.7 & 1.10 & 1.21
 // ═══════════════════════════════════
 // SECTION: Application Navigation Graph
 // ═══════════════════════════════════
@@ -11,7 +11,6 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -27,17 +26,18 @@ import Amir.Gharzi.my_tools.core.debug.DebugTags
 import Amir.Gharzi.my_tools.core.tools.ToolRegistry
 import Amir.Gharzi.my_tools.features.about.AboutPlaceholderScreen
 import Amir.Gharzi.my_tools.features.home.ComponentsDemoScreen
-import Amir.Gharzi.my_tools.features.home.HomeScreen
 import Amir.Gharzi.my_tools.features.home.HomeViewModel
+import Amir.Gharzi.my_tools.features.home.MainShell
 import Amir.Gharzi.my_tools.features.home.SearchScreen
 import Amir.Gharzi.my_tools.features.home.SearchViewModel
-import Amir.Gharzi.my_tools.features.home.SectionScreen
 import Amir.Gharzi.my_tools.features.placeholder.ToolPlaceholderScreen
 import Amir.Gharzi.my_tools.features.settings.SettingsPlaceholderScreen
-import kotlinx.coroutines.launch
+
+// Duration of screen transitions in milliseconds (must stay below 300)
+private const val NAV_ANIM_MS = 200
 
 /**
- * Main navigation host defining routes, screen composables, and transitions.
+ * Main navigation host: the tab shell, tools, search, settings, about and (debug) demo.
  */
 @Composable
 fun AppNavHost(
@@ -46,97 +46,54 @@ fun AppNavHost(
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as MyToolsApp
-    val coroutineScope = rememberCoroutineScope()
 
     val homeViewModel: HomeViewModel = viewModel(
         factory = HomeViewModel.Factory(app.appPreferences)
     )
     val searchViewModel: SearchViewModel = viewModel(
-        factory = SearchViewModel.Factory(context)
+        factory = SearchViewModel.Factory(context.applicationContext)
     )
-
-    val startRoute = Routes.buildSectionRoute("general")
 
     LaunchedEffect(Unit) {
         DebugLog.i(
             DebugTags.DBG_12_MAIN_SHELL,
-            "Start destination: $startRoute"
+            "Start destination: ${Routes.MAIN}"
         )
     }
 
     NavHost(
         navController = navController,
-        startDestination = startRoute,
+        startDestination = Routes.MAIN,
         modifier = modifier,
         enterTransition = {
-            fadeIn(animationSpec = tween(250)) + slideInHorizontally(
-                animationSpec = tween(250),
+            fadeIn(animationSpec = tween(NAV_ANIM_MS)) + slideInHorizontally(
+                animationSpec = tween(NAV_ANIM_MS),
                 initialOffsetX = { it / 4 }
             )
         },
         exitTransition = {
-            fadeOut(animationSpec = tween(250)) + slideOutHorizontally(
-                animationSpec = tween(250),
+            fadeOut(animationSpec = tween(NAV_ANIM_MS)) + slideOutHorizontally(
+                animationSpec = tween(NAV_ANIM_MS),
                 targetOffsetX = { -it / 4 }
             )
         },
         popEnterTransition = {
-            fadeIn(animationSpec = tween(250)) + slideInHorizontally(
-                animationSpec = tween(250),
+            fadeIn(animationSpec = tween(NAV_ANIM_MS)) + slideInHorizontally(
+                animationSpec = tween(NAV_ANIM_MS),
                 initialOffsetX = { -it / 4 }
             )
         },
         popExitTransition = {
-            fadeOut(animationSpec = tween(250)) + slideOutHorizontally(
-                animationSpec = tween(250),
+            fadeOut(animationSpec = tween(NAV_ANIM_MS)) + slideOutHorizontally(
+                animationSpec = tween(NAV_ANIM_MS),
                 targetOffsetX = { it / 4 }
             )
         }
     ) {
-        // 1.18
-        // ── Legacy Home Screen ── (No longer the start destination as of 1.18)
-        composable(Routes.HOME) {
-            DebugLog.d(DebugTags.DBG_02_NAV_ROUTE, "Navigated to route: ${Routes.HOME}")
-            HomeScreen(
-                viewModel = homeViewModel,
-                onNavigateToSection = { sectionId ->
-                    navController.navigate(Routes.buildSectionRoute(sectionId))
-                },
-                onNavigateToTool = { toolId ->
-                    navController.navigate(Routes.buildToolRoute(toolId))
-                },
-                onNavigateToSearch = { navController.navigate(Routes.SEARCH) },
-                onNavigateToSettings = { navController.navigate(Routes.SETTINGS) },
-                onNavigateToAbout = { navController.navigate(Routes.ABOUT) },
-                onNavigateToDemo = { navController.navigate(Routes.DEMO) },
-                onTabClick = { section ->
-                    val currentRoute = navController.currentDestination?.route ?: Routes.HOME
-                    DebugLog.d(
-                        DebugTags.DBG_09_BOTTOM_TABS,
-                        "tab=${section.id}, from=$currentRoute"
-                    )
-                    DebugLog.i(
-                        DebugTags.DBG_12_MAIN_SHELL,
-                        "Tab changed: ${section.id}"
-                    )
-                    navController.navigate(Routes.buildSectionRoute(section.id)) {
-                        popUpTo(Routes.buildSectionRoute("general")) { inclusive = false }
-                        launchSingleTop = true
-                    }
-                }
-            )
-        }
-
-        // ── Section Tools List Screen ──
-        composable(
-            route = Routes.SECTION,
-            arguments = listOf(navArgument("sectionId") { type = NavType.StringType })
-        ) { backStackEntry ->
-            val sectionId = backStackEntry.arguments?.getString("sectionId") ?: "general"
-            DebugLog.d(DebugTags.DBG_02_NAV_ROUTE, "Navigated to section route: $sectionId")
-
-            SectionScreen(
-                sectionId = sectionId,
+        // ── Main Shell (all five tabs) ──
+        composable(Routes.MAIN) {
+            DebugLog.d(DebugTags.DBG_02_NAV_ROUTE, "Navigated to route: ${Routes.MAIN}")
+            MainShell(
                 viewModel = homeViewModel,
                 onNavigateToTool = { toolId ->
                     navController.navigate(Routes.buildToolRoute(toolId))
@@ -144,22 +101,7 @@ fun AppNavHost(
                 onNavigateToSearch = { navController.navigate(Routes.SEARCH) },
                 onNavigateToSettings = { navController.navigate(Routes.SETTINGS) },
                 onNavigateToAbout = { navController.navigate(Routes.ABOUT) },
-                onNavigateToDemo = { navController.navigate(Routes.DEMO) },
-                onTabClick = { section ->
-                    val currentRoute = navController.currentDestination?.route ?: Routes.SECTION
-                    DebugLog.d(
-                        DebugTags.DBG_09_BOTTOM_TABS,
-                        "tab=${section.id}, from=$currentRoute"
-                    )
-                    DebugLog.i(
-                        DebugTags.DBG_12_MAIN_SHELL,
-                        "Tab changed: ${section.id}"
-                    )
-                    navController.navigate(Routes.buildSectionRoute(section.id)) {
-                        popUpTo(Routes.buildSectionRoute("general")) { inclusive = false }
-                        launchSingleTop = true
-                    }
-                }
+                onNavigateToDemo = { navController.navigate(Routes.DEMO) }
             )
         }
 
@@ -175,9 +117,7 @@ fun AppNavHost(
 
             LaunchedEffect(toolId) {
                 if (toolId.isNotBlank()) {
-                    coroutineScope.launch {
-                        app.appPreferences.addRecent(toolId)
-                    }
+                    app.appPreferences.addRecent(toolId)
                 }
             }
 
@@ -191,7 +131,8 @@ fun AppNavHost(
                     )
                 }
             } else {
-                navController.popBackStack()
+                // Unknown tool id: leave the screen (side effect must not run during composition)
+                LaunchedEffect(Unit) { navController.popBackStack() }
             }
         }
 

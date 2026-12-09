@@ -1,4 +1,4 @@
-// 1.1
+// 1.1 & 1.21
 // ═══════════════════════════════════
 // SECTION: Section Gradient Helper
 // ═══════════════════════════════════
@@ -6,6 +6,7 @@ package Amir.Gharzi.my_tools.ui.theme
 
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import Amir.Gharzi.my_tools.core.tools.MainTab
 import Amir.Gharzi.my_tools.core.tools.ToolSection
 
 /**
@@ -40,4 +41,13 @@ fun getSectionAccentColor(section: ToolSection, isDark: Boolean): Color {
         ToolSection.COMPUTER -> ComputerStart
     }
     return baseColor.copy(alpha = alpha)
+}
+
+/**
+ * Returns the accent color of a bottom tab (section color, or amber for Favorites).
+ */
+fun getTabAccentColor(tab: MainTab, isDark: Boolean): Color {
+    val section = tab.section
+    if (section != null) return getSectionAccentColor(section, isDark)
+    return FavoriteAccent.copy(alpha = if (isDark) 0.85f else 1.0f)
 }

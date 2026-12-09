@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.My_Tools" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- 1.21: window background follows light/dark app background (no white flash) -->
+        <item name="android:windowBackground">@color/splash_bg</item>
     </style>
 
     <style name="Theme.My_Tools.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_bg</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
         <item name="postSplashScreenTheme">@style/Theme.My_Tools</item>
     </style>
 </resources>
