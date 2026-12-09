@@ -6,12 +6,19 @@ package Amir.Gharzi.my_tools.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import Amir.Gharzi.my_tools.R
 
-// Using Default FontFamily since custom Vazirmatn font could not be downloaded without network access.
-private val AppFontFamily = FontFamily.Default
+// Vazirmatn font family bundled in res/font (works offline)
+private val AppFontFamily = FontFamily(
+    Font(R.font.vazirmatn_regular, FontWeight.Normal),
+    Font(R.font.vazirmatn_medium, FontWeight.Medium),
+    Font(R.font.vazirmatn_semibold, FontWeight.SemiBold),
+    Font(R.font.vazirmatn_bold, FontWeight.Bold)
+)
 
 val Typography = Typography(
     displayLarge = TextStyle(
